@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LadryEDL | Expert en constats d'état des lieux</title>
+    <meta name="description" content="Société spécialisée dans les états des lieux entrée et sortie pour propriétaires et locataires. Service professionnel, impartial et conforme à la loi.">
+    <meta name="keywords" content="état des lieux, constat d'état des lieux, entrée location, sortie location, bail, propriétaire, locataire, expertise immobilière, LadryEDL">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#1e40af",
+                        secondary: "#0f766e",
+                        accent: "#f59e0b",
+                        ladry: "#1e3a8a"
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .form-input:focus {
+            outline: none;
+            ring: 2px;
+            ring-color: #1e3a8a;
+        }
+        .ladry-logo {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50 font-sans">
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-ladry rounded-full flex items-center justify-center">
+                        <i class="fas fa-home text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-800"><span class="ladry-logo font-bold">LadryEDL</span></h1>
+                        <p class="text-xs text-gray-600">Expert en constats immobiliers</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#accueil" class="text-gray-700 hover:text-ladry font-medium transition-colors" onclick="event.preventDefault(); document.getElementById('accueil').scrollIntoView({behavior: 'smooth'});">Accueil</a>
+                    <a href="#services" class="text-gray-700 hover:text-ladry font-medium transition-colors" onclick="event.preventDefault(); document.getElementById('services').scrollIntoView({behavior: 'smooth'});">Services</a>
+                    <a href="#processus" class="text-gray-700 hover:text-ladry font-medium transition-colors" onclick="event.preventDefault(); document.getElementById('processus').scrollIntoView({behavior: 'smooth'});">Processus</a>
+                    <a href="#tarifs" class="text-gray-700 hover:text-ladry font-medium transition-colors" onclick="event.preventDefault(); document.getElementById('tarifs').scrollIntoView({behavior: 'smooth'});">Tarifs</a>
+                    <a href="#contact" class="text-gray-700 hover:text-ladry font-medium transition-colors" onclick="event.preventDefault(); document.getElementById('contact').scrollIntoView({behavior: 'smooth'});">Contact</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <a href="tel:+33123456789" class="hidden md:flex items-center space-x-2 text-ladry hover:text-ladry-dark">
+                        <i class="fas fa-phone"></i>
+                        <span class="font-semibold">06 20 35 22 24</span>
+                    </a>
+                    <a href="#contact" class="bg-ladry text-white px-4 py-2 rounded-lg hover:bg-ladry-dark transition-colors font-medium" onclick="event.preventDefault(); document.getElementById('contact').scrollIntoView({behavior: 'smooth'});">
+                        Devis Gratuit
+                    </a>
+                    <button class="md:hidden text-gray-700" id="mobileMenuButton">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Menu mobile -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 bg-white rounded-lg shadow-lg p-4">
+                <div class="flex flex-col space-y-4">
+                    <a href="#accueil" class="text-gray-700 hover:text-ladry font-medium transition-colors py-2" onclick="event.preventDefault(); document.getElementById('accueil').scrollIntoView({behavior: 'smooth'}); toggleMobileMenu();">Accueil</a>
+                    <a href="#services" class="text-gray-700 hover:text-ladry font-medium transition-colors py-2" onclick="event.preventDefault(); document.getElementById('services').scrollIntoView({behavior: 'smooth'}); toggleMobileMenu();">Services</a>
+                    <a href="#processus" class="text-gray-700 hover:text-ladry font-medium transition-colors py-2" onclick="event.preventDefault(); document.getElementById('processus').scrollIntoView({behavior: 'smooth'}); toggleMobileMenu();">Processus</a>
+                    <a href="#tarifs" class="text-gray-700 hover:text-ladry font-medium transition-colors py-2" onclick="event.preventDefault(); document.getElementById('tarifs').scrollIntoView({behavior: 'smooth'}); toggleMobileMenu();">Tarifs</a>
+                    <a href="#contact" class="text-gray-700 hover:text-ladry font-medium transition-colors py-2" onclick="event.preventDefault(); document.getElementById('contact').scrollIntoView({behavior: 'smooth'}); toggleMobileMenu();">Contact</a>
+                    <a href="tel:+33123456789" class="flex items-center space-x-2 text-ladry hover:text-ladry-dark py-2">
+                        <i class="fas fa-phone"></i>
+                        <span class="font-semibold">06 20 35 22 24</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero-gradient text-white">
+        <div class="container mx-auto px-4 py-16 md:py-24">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl md:text-5xl font-bold mb-6">Expert en États des Lieux Professionnels</h2>
+                <p class="text-xl md:text-2xl mb-8 opacity-90">Constats d'entrée et de sortie impartiaux et conformes à la loi</p>
+                <p class="text-lg mb-10 opacity-80">Nous garantissons la transparence et la sécurité juridique pour propriétaires et locataires</p>
+                <div class="flex flex-col md:flex-row justify-center gap-4">
+                    <a href="#contact" class="bg-white text-ladry px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition-colors shadow-lg" onclick="event.preventDefault(); document.getElementById('contact').scrollIntoView({behavior: 'smooth'});">
+                        <i class="fas fa-calendar-check mr-2"></i>Prendre Rendez-vous
+                    </a>
+                    <a href="tel:+33123456789" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white hover:text-ladry transition-colors">
+                        <i class="fas fa-phone mr-2"></i>Nous Appeler
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Nos Services</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Des constats d'état des lieux professionnels pour sécuriser vos locations</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-gray-50 rounded-xl p-8 card-hover">
+                    <div class="w-16 h-16 bg-ladry/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-sign-in-alt text-ladry text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">État des Lieux d'Entrée</h3>
+                    <p class="text-gray-600 mb-6">Constat détaillé à l'entrée dans les lieux pour protéger propriétaire et locataire. Photos HD, description précise, relevé des équipements.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>Inventaire complet</span>
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>Photos haute définition</span>
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>Signature électronique</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="bg-gray-50 rounded-xl p-8 card-hover">
+                    <div class="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-sign-out-alt text-secondary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">État des Lieux de Sortie</h3>
+                    <p class="text-gray-600 mb-6">Comparaison avec l'état d'entrée pour déterminer les dégradations. Évaluation des travaux à réaliser et des retenues sur caution.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>Comparaison détaillée</span>
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>Expertise des dégradations</span>
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>Rapport contradictoire</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="bg-gray-50 rounded-xl p-8 card-hover">
+                    <div class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-file-contract text-accent text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">État des Lieux Amiable</h3>
+                    <p class="text-gray-600 mb-6">Médiation entre propriétaire et locataire pour un constat consensuel. Réduction des conflits et sécurisation juridique.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>Médiation professionnelle</span>
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>Solution amiable</span>
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>Prévention des litiges</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Processus Section -->
+    <section id="processus" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Notre Processus</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Un déroulement clair et professionnel pour votre tranquillité d'esprit</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Étape 1 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-ladry text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
+                        1
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Prise de Rendez-vous</h3>
+                    <p class="text-gray-600">Contactez-nous par téléphone ou formulaire pour convenir d'une date</p>
+                </div>
+                
+                <!-- Étape 2 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-ladry text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
+                        2
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Visite sur Place</h3>
+                    <p class="text-gray-600">Notre expert se déplace pour réaliser le constat détaillé</p>
+                </div>
+                
+                <!-- Étape 3 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-ladry text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
+                        3
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Documentation</h3>
+                    <p class="text-gray-600">Photos, descriptions détaillées et relevé des équipements</p>
+                </div>
+                
+                <!-- Étape 4 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-ladry text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
+                        4
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Signature & Archivage</h3>
+                    <p class="text-gray-600">Signature électronique et archivage sécurisé pendant 10 ans</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tarifs Section -->
+    <section id="tarifs" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Nos Tarifs</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Des tarifs adaptés à chaque bien, à partir de</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Forfait Studio -->
+                <div class="border border-gray-200 rounded-xl p-8 text-center hover:border-ladry transition-colors">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Studio</h3>
+                    <div class="text-3xl font-bold text-ladry mb-4">90€</div>
+                    <p class="text-gray-600 mb-6">Pour les studios jusqu'à 30m²</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center justify-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>État des lieux complet</span>
+                        </li>
+                        <li class="flex items-center justify-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>Photos HD</span>
+                        </li>
+                        <li class="flex items-center justify-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>Signature électronique</span>
+                        </li>
+                        <li class="flex items-center justify-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>Archivage 10 ans</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="block w-full bg-ladry text-white py-3 rounded-lg font-medium hover:bg-ladry-dark transition-colors" onclick="event.preventDefault(); document.getElementById('contact').scrollIntoView({behavior: 'smooth'});">
+                        Choisir ce forfait
+                    </a>
+                </div>
+                
+                <!-- Forfait Appartement -->
+                <div class="border-2 border-ladry rounded-xl p-8 text-center bg-ladry/5 relative">
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-ladry text-white px-4 py-1 rounded-full text-sm font-medium">
+                        Le plus populaire
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Appartement</h3>
+                    <div class="text-3xl font-bold text-ladry mb-4">120€</div>
+                    <p class="text-gray-600 mb-6">Pour les appartements jusqu'à 80m²</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center justify-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>État des lieux complet</span>
+                        </li>
+                        <li class="flex items-center justify-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>Photos HD</span>
+                        </li>
+                        <li class="flex items-center justify-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>Signature électronique</span>
+                        </li>
+                        <li class="flex items-center justify-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>Archivage 10 ans</span>
+                        </li>
+                        <li class="flex items-center justify-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>Rapport détaillé</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="block w-full bg-ladry text-white py-3 rounded-lg font-medium hover:bg-ladry-dark transition-colors" onclick="event.preventDefault(); document.getElementById('contact').scrollIntoView({behavior: 'smooth'});">
+                        Choisir ce forfait
+                    </a>
+                </div>
+                
+                <!-- Forfait Maison -->
+                <div class="border border-gray-200 rounded-xl p-8 text-center hover:border-ladry transition-colors">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Maison</h3>
+                    <div class="text-3xl font-bold text-ladry mb-4">180€</div>
+                    <p class="text-gray-600 mb-6">Pour les maisons jusqu'à 150m²</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center justify-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>État des lieux complet</span>
+                        </li>
+                        <li class="flex items-center justify-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>Photos HD</span>
+                        </li>
+                        <li class="flex items-center justify-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>Signature électronique</span>
+                        </li>
+                        <li class="flex items-center justify-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>Archivage 10 ans</span>
+                        </li>
+                        <li class="flex items-center justify-center text-gray-700">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>Expertise extérieure</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="block w-full bg-ladry text-white py-3 rounded-lg font-medium hover:bg-ladry-dark transition-colors" onclick="event.preventDefault(); document.getElementById('contact').scrollIntoView({behavior: 'smooth'});">
+                        Choisir ce forfait
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Contactez-nous</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Demandez votre devis gratuit ou prenez rendez-vous</p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <!-- Formulaire -->
+                    <div class="bg-white rounded-xl p-8 shadow-lg">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Demande de Devis</h3>
+                        <form id="contactForm" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="nom" class="block text-gray-700 font-medium mb-2">Nom *</label>
+                                    <input type="text" id="nom" name="nom" required class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input focus:border-ladry focus:ring-2 focus:ring-ladry/20">
+                                </div>
+                                <div>
+                                    <label for="prenom" class="block text-gray-700 font-medium mb-2">Prénom *</label>
+                                    <input type="text" id="prenom" name="prenom" required class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input focus:border-ladry focus:ring-2 focus:ring-ladry/20">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="email" class="block text-gray-700 font-medium mb-2">Email *</label>
+                                <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input focus:border-ladry focus:ring-2 focus:ring-ladry/20">
+                            </div>
+                            
+                            <div>
+                                <label for="telephone" class="block text-gray-700 font-medium mb-2">Téléphone *</label>
+                                <input type="tel" id="telephone" name="telephone" required class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input focus:border-ladry focus:ring-2 focus:ring-ladry/20">
+                            </div>
+                            
+                            <div>
+                                <label for="type-bien" class="block text-gray-700 font-medium mb-2">Type de bien *</label>
+                                <select id="type-bien" name="type-bien" required class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input focus:border-ladry focus:ring-2 focus:ring-ladry/20">
+                                    <option value="">Sélectionnez...</option>
+                                    <option value="studio">Studio (jusqu'à 30m²)</option>
+                                    <option value="appartement">Appartement (jusqu'à 80m²)</option>
+                                    <option value="maison">Maison (jusqu'à 150m²)</option>
+                                    <option value="autre">Autre (plus de 150m²)</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="block text-gray-700 font-medium mb-2">Message</label>
+                                <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input focus:border-ladry focus:ring-2 focus:ring-ladry/20"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-ladry text-white py-4 rounded-lg font-bold text-lg hover:bg-ladry-dark transition-colors">
+                                <i class="fas fa-paper-plane mr-2"></i>Envoyer la demande
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <!-- Informations de contact -->
+                    <div class="space-y-8">
+                        <div class="bg-white rounded-xl p-8 shadow-lg">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-6">Nos Coordonnées</h3>
+                            <div class="space-y-6">
+                                <div class="flex items-start">
+                                    <div class="w-12 h-12 bg-ladry/10 rounded-full flex items-center justify-center mr-4">
+                                        <i class="fas fa-phone text-ladry text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800 mb-1">Téléphone</h4>
+                                        <a href="tel:+33123456789" class="text-gray-600 hover:text-ladry transition-colors">06 20 35 22 24</a>
+                                        <p class="text-sm text-gray-500 mt-1">Du lundi au dimanche, 9h-18h</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-12 h-12 bg-ladry/10 rounded-full flex items-center justify-center mr-4">
+                                        <i class="fas fa-envelope text-ladry text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800 mb-1">Email</h4>
+                                        <a href="mailto:florian.ladry@ladryedl.fr" class="text-gray-600 hover:text-ladry transition-colors">florian.ladry@ladryedl.fr</a>
+                                        <p class="text-sm text-gray-500 mt-1">Réponse sous 24h</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-12 h-12 bg-ladry/10 rounded-full flex items-center justify-center mr-4">
+                                        <i class="fas fa-map-marker-alt text-ladry text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800 mb-1">Zone d'intervention</h4>
+                                        <p class="text-gray-600">Paris et Île-de-France</p>
+                                        <p class="text-sm text-gray-500 mt-1">Déplacement sur rendez-vous</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Avis clients -->
+                        <div class="bg-white rounded-xl p-8 shadow-lg">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-6">Avis Clients</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center mb-2">
+                                    <div class="flex text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <span class="ml-2 text-gray-700 font-medium">4.9/5 (49 avis)</span>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <p class="text-gray-600 italic">"Service professionnel et réactif. L'expert était ponctuel et très minutieux dans son travail."</p>
+                                    <p class="text-gray-800 font-medium mt-2">- Marie D.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                            <i class="fas fa-home text-ladry text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold"><span class="ladry-logo font-bold">LadryEDL</span></h3>
+                            <p class="text-sm text-gray-300">Expert en constats immobiliers</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300">Service professionnel d'état des lieux pour propriétaires et locataires depuis 2025.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#services" class="text-gray-300 hover:text-white transition-colors" onclick="event.preventDefault(); document.getElementById('services').scrollIntoView({behavior: 'smooth'});">État des lieux d'entrée</a></li>
+                        <li><a href="#services" class="text-gray-300 hover:text-white transition-colors" onclick="event.preventDefault(); document.getElementById('services').scrollIntoView({behavior: 'smooth'});">État des lieux de sortie</a></li>
+                        <li><a href="#services" class="text-gray-300 hover:text-white transition-colors" onclick="event.preventDefault(); document.getElementById('services').scrollIntoView({behavior: 'smooth'});">État des lieux amiable</a></li>
+                        <li><a href="#tarifs" class="text-gray-300 hover:text-white transition-colors" onclick="event.preventDefault(); document.getElementById('tarifs').scrollIntoView({behavior: 'smooth'});">Nos tarifs</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Liens utiles</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#accueil" class="text-gray-300 hover:text-white transition-colors" onclick="event.preventDefault(); document.getElementById('accueil').scrollIntoView({behavior: 'smooth'});">Accueil</a></li>
+                        <li><a href="#processus" class="text-gray-300 hover:text-white transition-colors" onclick="event.preventDefault(); document.getElementById('processus').scrollIntoView({behavior: 'smooth'});">Processus</a></li>
+                        <li><a href="#contact" class="text-gray-300 hover:text-white transition-colors" onclick="event.preventDefault(); document.getElementById('contact').scrollIntoView({behavior: 'smooth'});">Contact</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Mentions légales</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Contact</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-accent mr-3"></i>
+                            <a href="tel:+33123456789" class="text-gray-300 hover:text-white transition-colors">06 20 35 22 24</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-accent mr-3"></i>
+                            <a href="mailto:florian.ladry@ladryedl.fr" class="text-gray-300 hover:text-white transition-colors">florian.ladry@ladryedl.fr</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock text-accent mr-3"></i>
+                            <span class="text-gray-300">Lun-Dim: 9h-18h</span>
+                        </li>
+                    </ul>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-ladry transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-ladry transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-ladry transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 LadryEDL. Tous droits réservés. SIRET: 841 923 717</p>
+                <p class="mt-2 text-sm"></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cookie Consent -->
+    <div id="cookieConsent" class="fixed bottom-0 left-0 right-0 bg-gray-900 text-white p-4 z-50 hidden">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="mb-4 md:mb-0 md:mr-4">
+                    <p class="text-sm">Nous utilisons des cookies pour améliorer votre expérience sur notre site. En continuant à naviguer, vous acceptez notre politique de cookies.</p>
+                </div>
+                <div class="flex space-x-4">
+                    <button id="cookieAccept" class="bg-ladry text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-ladry-dark transition-colors">
+                        Accepter
+                    </button>
+                    <button id="cookieDecline" class="bg-gray-700 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-600 transition-colors">
+                        Refuser
+                    </button>
+                    <a href="#" class="text-gray-300 hover:text-white text-sm underline">En savoir plus</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Données pour le site
+        const servicesData = [
+            {
+                "id": 1,
+                "title": "État des Lieux d'Entrée",
+                "description": "Constat détaillé à l'entrée dans les lieux pour protéger propriétaire et locataire.",
+                "icon": "fas fa-sign-in-alt",
+                "features": ["Inventaire complet", "Photos haute définition", "Signature électronique"]
+            },
+            {
+                "id": 2,
+                "title": "État des Lieux de Sortie",
+                "description": "Comparaison avec l'état d'entrée pour déterminer les dégradations.",
+                "icon": "fas fa-sign-out-alt",
+                "features": ["Comparaison détaillée", "Expertise des dégradations", "Rapport contradictoire"]
+            },
+            {
+                "id": 3,
+                "title": "État des Lieux Amiable",
+                "description": "Médiation entre propriétaire et locataire pour un constat consensuel.",
+                "icon": "fas fa-file-contract",
+                "features": ["Médiation professionnelle", "Solution amiable", "Prévention des litiges"]
+            }
+        ];
+
+        const pricingData = [
+            {
+                "id": 1,
+                "title": "Studio",
+                "price": "90€",
+                "description": "Pour les studios jusqu'à 30m²",
+                "features": ["État des lieux complet", "Photos HD", "Signature électronique", "Archivage 10 ans"],
+                "popular": false
+            },
+            {
+                "id": 2,
+                "title": "Appartement",
+                "price": "120€",
+                "description": "Pour les appartements jusqu'à 80m²",
+                "features": ["État des lieux complet", "Photos HD", "Signature électronique", "Archivage 10 ans", "Rapport détaillé"],
+                "popular": true
+            },
+            {
+                "id": 3,
+                "title": "Maison",
+                "price": "180€",
+                "description": "Pour les maisons jusqu'à 150m²",
+                "features": ["État des lieux complet", "Photos HD", "Signature électronique", "Archivage 10 ans", "Expertise extérieure"],
+                "popular": false
+            }
+        ];
+
+        const processSteps = [
+            {
+                "step": 1,
+                "title": "Prise de Rendez-vous",
+                "description": "Contactez-nous par téléphone ou formulaire pour convenir d'une date"
+            },
+            {
+                "step": 2,
+                "title": "Visite sur Place",
+                "description": "Notre expert se déplace pour réaliser le constat détaillé"
+            },
+            {
+                "step": 3,
+                "title": "Documentation",
+                "description": "Photos, descriptions détaillées et relevé des équipements"
+            },
+            {
+                "step": 4,
+                "title": "Signature & Archivage",
+                "description": "Signature électronique et archivage sécurisé pendant 10 ans"
+            }
+        ];
+
+        // Gestion du formulaire de contact
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                nom: document.getElementById('nom').value,
+                prenom: document.getElementById('prenom').value,
+                email: document.getElementById('email').value,
+                telephone: document.getElementById('telephone').value,
+                typeBien: document.getElementById('type-bien').value,
+                message: document.getElementById('message').value
+            };
+            
+            // Simulation d'envoi
+            alert("Merci pour votre demande ! Nous vous contacterons dans les plus brefs délais.");
+            this.reset();
+        });
+
+        // Gestion des cookies
+        const cookieConsent = document.getElementById('cookieConsent');
+        const cookieAccept = document.getElementById('cookieAccept');
+        const cookieDecline = document.getElementById('cookieDecline');
+        
+        // Vérifier si l'utilisateur a déjà accepté les cookies
+        if (!localStorage.getItem('cookiesAccepted')) {
+            setTimeout(() => {
+                cookieConsent.classList.remove('hidden');
+            }, 2000);
+        }
+        
+        cookieAccept.addEventListener('click', () => {
+            localStorage.setItem('cookiesAccepted', 'true');
+            cookieConsent.classList.add('hidden');
+        });
+        
+        cookieDecline.addEventListener('click', () => {
+            localStorage.setItem('cookiesAccepted', 'false');
+            cookieConsent.classList.add('hidden');
+        });
+
+        // Navigation fluide
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#') return;
+                
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Menu mobile
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+        
+        mobileMenuButton.addEventListener('click', toggleMobileMenu);
+
+        // Fermer le menu mobile en cliquant à l'extérieur
+        document.addEventListener('click', function(event) {
+            if (!mobileMenu.contains(event.target) && !mobileMenuButton.contains(event.target)) {
+                mobileMenu.classList.add('hidden');
+            }
+        });
+
+        // Animation au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fadeIn');
+                }
+            });
+        }, observerOptions);
+
+        // Observer les sections
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Ajouter une classe CSS pour l'animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            .animate-fadeIn {
+                animation: fadeIn 0.6s ease-out forwards;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
